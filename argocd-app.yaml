@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: auth-service
+  namespace: argocd
+
+annotations:
+  argocd-image-updater.argoproj.io/image-list: auth=ssm0712/helm-gitops-cicd-image-updater
+  argocd-image-updater.argoproj.io/auth.update-strategy: latest
+  argocd-image-updater.argoproj.io/write-back-method: git
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/sukhdeep07civil/helms-gitops-cicd-image-updater.git
+    targetRevision: HEAD
+    path: auth-service
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
