@@ -1,25 +1,27 @@
-apiVerion: apps/v1
-kind: Depployment
+apiVersion: apps/v1
+kind: Deployment
 metadata:
-  name: auth-service
+  name: {{ include "auth-service.fullname" . }}
+  labels:
+    app: {{ include "auth-service.name" . }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: auth-service
+      app: {{ include "auth-service.name" . }}
   template:
     metadata:
       labels:
-        app: auth-service
+        app: {{ include "auth-service.name" . }}
     spec:
       containers:
-      - name: auth-service
+      - name: {{ include "auth-service.name" . }}
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
         ports:
         - containerPort: {{ .Values.service.port }}
         env:
         - name: REDIS_HOST
-          value: {{ .Values.redis.host }}
-
+          value: "{{ .Values.redis.host }}"
         - name: REDIS_PORT
-          value: {{ .Values.redis.port }}
+          value: "{{ .Values.redis.port }}"
