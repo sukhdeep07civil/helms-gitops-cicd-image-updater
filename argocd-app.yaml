@@ -8,6 +8,8 @@ metadata:
     argocd-image-updater.argoproj.io/image-list: auth=ssm0712/helm-gitops-cicd-image-updater
     argocd-image-updater.argoproj.io/auth.update-strategy: latest
     argocd-image-updater.argoproj.io/write-back-method: git
+    argocd-image-updater.argoproj.io/git-branch: main
+    argocd-image-updater.argoproj.io/auth.helm.image-tag: image.tag
 spec:
   project: default
 
